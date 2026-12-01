@@ -82,7 +82,8 @@ def tex_paper(
         sections,
         bibliography = None,
         extra_srcs = None,
-        visibility = None):
+        visibility = None,
+        source_date_epoch = -1):
     """Compose a paper PDF from typed section fragments.
 
     Args:
@@ -100,6 +101,7 @@ def tex_paper(
                   aren't already wired through `tex_section.extra_srcs`
                   or `tex_section.lean_emits`.
       visibility: standard bazel visibility for the PDF target.
+      source_date_epoch: optional Unix timestamp for reproducible dates and PDF metadata in UTC.
     """
     wrapper_target = name + "_wrapper"
     _tex_paper_wrapper(
@@ -128,5 +130,6 @@ def tex_paper(
         name = name,
         main = ":" + wrapper_target,
         srcs = srcs,
+        source_date_epoch = source_date_epoch,
         visibility = visibility,
     )

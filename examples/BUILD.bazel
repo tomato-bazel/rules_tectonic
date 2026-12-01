@@ -1,8 +1,23 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("@rules_tectonic//tectonic:defs.bzl", "tectonic_pdf")
 
 # `bazel build //examples:smoke` from this repo's checkout proves the
 # rule wires up end-to-end. Consumers don't need this target.
 tectonic_pdf(
     name = "smoke",
+    source_date_epoch = 946684800,
     main = "smoke.tex",
+)
+
+sh_test(
+    name = "pdf_products_test",
+    srcs = ["pdf_products_test.sh"],
+    args = [
+        "$(location :smoke)",
+        "$(location //examples/sectioned:sectioned_paper)",
+    ],
+    data = [
+        ":smoke",
+        "//examples/sectioned:sectioned_paper",
+    ],
 )

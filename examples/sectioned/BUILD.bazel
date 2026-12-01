@@ -25,6 +25,8 @@ tex_section(
 
 tex_paper(
     name = "sectioned_paper",
+    visibility = ["//examples:__pkg__"],
+    source_date_epoch = 946684800,
     preamble = "preamble.tex",
     sections = [
         ":intro",
