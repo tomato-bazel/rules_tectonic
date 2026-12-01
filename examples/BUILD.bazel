@@ -1,3 +1,4 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("@rules_tectonic//tectonic:defs.bzl", "tectonic_pdf")
 
 # `bazel build //examples:smoke` from this repo's checkout proves the
