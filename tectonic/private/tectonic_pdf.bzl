@@ -42,11 +42,13 @@ def _tectonic_pdf_impl(ctx):
     main_sp = ctx.file.main.short_path
     main_sp_dir = main_sp.rsplit("/", 1)[0] if "/" in main_sp else "."
     main_basename = ctx.file.main.basename
+    epoch = ctx.attr.source_date_epoch
+    reproducible_env = "TZ=UTC SOURCE_DATE_EPOCH=%d " % epoch if epoch >= 0 else ""
     cmd = " && ".join(stage_lines + [
         'TECTONIC="$EXEC/{}"'.format(info.tectonic.path),
         'OUT_PDF="$EXEC/{}"'.format(out_pdf.path),
         'cd "$STAGE/{}"'.format(main_sp_dir),
-        '"$TECTONIC" -X compile --outdir . --keep-logs "{}"'.format(main_basename),
+        '{}"$TECTONIC" -X compile --outdir . --keep-logs "{}"'.format(reproducible_env, main_basename),
         'mv "{}.pdf" "$OUT_PDF"'.format(intermediate_base),
     ])
 
@@ -70,6 +72,10 @@ tectonic_pdf = rule(
             allow_single_file = [".tex"],
             mandatory = True,
             doc = "The top-level .tex file passed to tectonic.",
+        ),
+        "source_date_epoch": attr.int(
+            default = -1,
+            doc = "Optional Unix timestamp for reproducible dates and PDF metadata in UTC.",
         ),
         "srcs": attr.label_list(
             allow_files = True,
