@@ -71,7 +71,9 @@ jobs:
           registries: |
             ${{ env.TOMATO_REGISTRY }}
             ${{ env.BAZEL_REGISTRY }}
-          build-args: "//examples/..."
+          build-args: |
+            --jobs=1
+            //examples/...
           test-args: "//examples:pdf_products_test"
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
@@ -152,7 +154,7 @@ jobs:
           bazel --version
           bazel --nosystem_rc --nohome_rc --output_user_root="$scratch" build \
             --registry="$TOMATO_REGISTRY" --registry="$BAZEL_REGISTRY" \
-            --remote_cache= --remote_executor= --jobs=4 \
+            --remote_cache= --remote_executor= --jobs=1 \
             //examples/...
       - name: Test with Bazel
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' && env.BAZEL_OUTPUT_ROOT != '' }}
@@ -161,7 +163,7 @@ jobs:
         run: |
           bazel --nosystem_rc --nohome_rc --output_user_root="$BAZEL_OUTPUT_ROOT" test \
             --registry="$TOMATO_REGISTRY" --registry="$BAZEL_REGISTRY" \
-            --remote_cache= --remote_executor= --jobs=4 \
+            --remote_cache= --remote_executor= --jobs=1 \
             --test_output=errors //examples:pdf_products_test
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
