@@ -1,25 +1,26 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_tectonic
 
 Bazel rules to compile LaTeX → PDF using
 [tectonic](https://tectonic-typesetting.github.io/), the modern,
 self-bootstrapping TeX engine. Prebuilt release binaries are fetched
 per host platform via
-[rules_github](https://github.com/fastverk/rules_github); no system
+[rules_github](https://github.com/tomato-bazel/rules_github); no system
 LaTeX install required.
 
 ## Install
 
-Add the fastverk registry to your `.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
-In your `MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
-bazel_dep(name = "rules_tectonic", version = "0.1.0")
+```starlark
+bazel_dep(name = "rules_tectonic", version = "0.2.0")
 
 tectonic = use_extension("@rules_tectonic//tectonic:extensions.bzl", "tectonic")
 use_repo(tectonic, "tectonic")

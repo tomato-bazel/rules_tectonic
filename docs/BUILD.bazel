@@ -1,0 +1,12 @@
+load("@rules_readme//readme:module.bzl", "module_readme")
+
+# The README is generated: edit README.md.tmpl, then bazel run //docs:module_readme.write.
+module_readme(
+    name = "module_readme",
+    setup = """
+tectonic = use_extension("@rules_tectonic//tectonic:extensions.bzl", "tectonic")
+use_repo(tectonic, "tectonic")
+register_toolchains("@tectonic//:tectonic_toolchain_def")
+""",
+    template = "README.md.tmpl",
+)

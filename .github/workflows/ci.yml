@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -21,6 +20,9 @@ env:
   BAZEL_REGISTRY: https://bcr.bazel.build
 
 jobs:
+  rules:
+    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@v1
+
   roma:
     name: Roma
     if: >-
@@ -128,39 +130,14 @@ jobs:
             cat "$EVIDENCE_DIR/missing.txt"
             exit 1
           fi
-  bazel:
-    name: Bazel
-    env:
-      USE_BAZEL_VERSION: 7.4.1
-    if: >-
-      github.event_name == 'pull_request'
+
+  gate:
+    name: rules gate
+    if: always()
+    needs: [rules, roma]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        id: source
+      - uses: tomato-bazel/setup-tbzl/gate@v1
         with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: bazel-contrib/setup-bazel@bbf8fe8b219f642c7f8bc673215f28eb1d9dec51
-      - name: Build with Bazel
-        id: build
-        shell: bash
-        run: |
-          set -euo pipefail
-          scratch=$(mktemp -d "$RUNNER_TEMP/qualification-bazel.XXXXXX")
-          printf 'BAZEL_OUTPUT_ROOT=%s\n' "$scratch" >> "$GITHUB_ENV"
-          bazel --version
-          bazel --nosystem_rc --nohome_rc --output_user_root="$scratch" build \
-            --registry="$TOMATO_REGISTRY" --registry="$BAZEL_REGISTRY" \
-            --remote_cache= --remote_executor= --jobs=1 \
-            //examples/...
-      - name: Test with Bazel
-        if: ${{ !cancelled() && steps.build.outcome != 'skipped' && env.BAZEL_OUTPUT_ROOT != '' }}
-        id: qualification
-        shell: bash
-        run: |
-          bazel --nosystem_rc --nohome_rc --output_user_root="$BAZEL_OUTPUT_ROOT" test \
-            --registry="$TOMATO_REGISTRY" --registry="$BAZEL_REGISTRY" \
-            --remote_cache= --remote_executor= --jobs=1 \
-            --test_output=errors //examples:pdf_products_test
+          needs: ${{ toJSON(needs) }}
+          may-skip: roma
