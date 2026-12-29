@@ -14,6 +14,7 @@ module(
 bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
 bazel_dep(name = "rules_github", version = "0.1.1")
+
 bazel_dep(name = "rules_shell", version = "0.4.1", dev_dependency = True)
 
 # Wire the tectonic toolchain for the in-tree `examples/` smoke target.
@@ -21,4 +22,11 @@ bazel_dep(name = "rules_shell", version = "0.4.1", dev_dependency = True)
 # rules_* modules don't propagate `use_repo` to dependents.
 tectonic = use_extension("//tectonic:extensions.bzl", "tectonic", dev_dependency = True)
 use_repo(tectonic, "tectonic")
-register_toolchains("@tectonic//:tectonic_toolchain_def", dev_dependency = True)
+
+register_toolchains(
+    "@tectonic//:tectonic_toolchain_def",
+    dev_dependency = True,
+)
+
+# README.md and docs/ are generated.
+bazel_dep(name = "rules_readme", version = "0.0.6", dev_dependency = True)

@@ -24,18 +24,20 @@ v0.0.2 scope: clean wrapper assembly + dep threading. v0.0.3 adds
 build-time validation (cite ⊆ bib, unique section labels) on top.
 """
 
-load(":tex_section.bzl", "TexSectionInfo")
 load(":tectonic_pdf.bzl", "tectonic_pdf")
+load(":tex_section.bzl", "TexSectionInfo")
 
 def _rel_from(pkg, file_short_path):
-    """Compute `file_short_path` relative to `pkg/` (a workspace-relative
-    directory). Returns paths like `sections/intro.tex` or
+    """Compute `file_short_path` relative to `pkg/`, a workspace-relative directory.
+
+    Returns paths like `sections/intro.tex` or
     `../../lean/vickrey_rule.tex` so `\\input{}` resolves correctly
     when the wrapper is staged at `<pkg>/<wrapper_name>`.
     """
     pkg_prefix = (pkg + "/") if pkg else ""
     if file_short_path.startswith(pkg_prefix):
         return file_short_path[len(pkg_prefix):]
+
     # Climb out of `pkg` (one `..` per path segment).
     up = "../" * (len(pkg.split("/")) if pkg else 0)
     return up + file_short_path

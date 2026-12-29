@@ -5,8 +5,8 @@ load("@rules_tectonic//tectonic:defs.bzl", "tectonic_pdf")
 # rule wires up end-to-end. Consumers don't need this target.
 tectonic_pdf(
     name = "smoke",
-    source_date_epoch = 946684800,
     main = "smoke.tex",
+    source_date_epoch = 946684800,
 )
 
 sh_test(

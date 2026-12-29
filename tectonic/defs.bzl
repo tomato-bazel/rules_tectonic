@@ -17,12 +17,12 @@ load("@rules_tectonic//tectonic:defs.bzl",
 """
 
 load("//tectonic/private:tectonic_pdf.bzl", _tectonic_pdf = "tectonic_pdf")
+load("//tectonic/private:tex_paper.bzl", _tex_paper = "tex_paper")
 load(
     "//tectonic/private:tex_section.bzl",
     _TexSectionInfo = "TexSectionInfo",
     _tex_section = "tex_section",
 )
-load("//tectonic/private:tex_paper.bzl", _tex_paper = "tex_paper")
 
 tectonic_pdf = _tectonic_pdf
 tex_section = _tex_section

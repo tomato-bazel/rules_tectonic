@@ -1,1 +1,3 @@
 # Root build file. The actual rules live under //tectonic.
+
+exports_files(["README.md"])

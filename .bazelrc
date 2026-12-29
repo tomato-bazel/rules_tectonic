@@ -1,5 +1,13 @@
+common --registry=https://registry.tbzl.dev/
+common --registry=https://bcr.bazel.build/
+
 # Fastverk registry first, BCR fallback. rules_github lives only in
 # fastverk; everything else (platforms, bazel_skylib) is in BCR.
 
 build --incompatible_strict_action_env
 build --action_env=PATH
+
+# Docs need protoc. Take the released binary instead of compiling it for minutes.
+build --@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc=true
+
+test --test_output=errors

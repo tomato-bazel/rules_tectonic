@@ -26,7 +26,7 @@ def _tectonic_pdf_impl(ctx):
     # Build a sequence of stage commands. For each input, mirror its
     # workspace-relative path inside $STAGE so all relative includes
     # in the .tex resolve uniformly.
-    stage_lines = ['STAGE=$(mktemp -d) && EXEC=$(pwd)']
+    stage_lines = ["STAGE=$(mktemp -d) && EXEC=$(pwd)"]
     seen_dirs = {}
     for inp in inputs:
         sp = inp.short_path
